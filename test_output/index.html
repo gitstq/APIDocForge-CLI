@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample API</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #333; }
+        h1 { color: #2563eb; border-bottom: 3px solid #2563eb; padding-bottom: 10px; }
+        h2 { color: #1e40af; margin-top: 30px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
+        h3 { color: #374151; margin-top: 20px; }
+        code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background: #1f2937; color: #e5e7eb; padding: 16px; border-radius: 8px; overflow-x: auto; }
+        pre code { background: none; padding: 0; }
+        blockquote { border-left: 4px solid #f59e0b; margin: 0; padding: 10px 20px; background: #fffbeb; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #e5e7eb; padding: 10px; text-align: left; }
+        th { background: #f9fafb; font-weight: 600; }
+        tr:nth-child(even) { background: #f9fafb; }
+        hr { border: none; border-top: 1px solid #e5e7eb; margin: 20px 0; }
+        .method-get { color: #10b981; font-weight: bold; }
+        .method-post { color: #3b82f6; font-weight: bold; }
+        .method-put { color: #f59e0b; font-weight: bold; }
+        .method-delete { color: #ef4444; font-weight: bold; }
+    </style>
+</head>
+<body>
+<h1>Sample API</h1>
+<blockquote>Auto-generated API documentation.</blockquote>
+<hr/>
+<h2>Table of Contents</h2>
+<li>[Admin](#admin)</li>
+<li>[Analytics](#analytics)</li>
+<li>[Content](#content)</li>
+<li>[Notification](#notification)</li>
+<li>[Search](#search)</li>
+<li>[User](#user)</li>
+<hr/>
+<h2>Admin</h2>
+<h3>**`GET`** `/v1/legacy/data`</h3>
+<p>Get legacy data (Deprecated)</p>
+<p>This endpoint is deprecated. Use GET /v2/data instead.</p>
+<p>    Will be removed in API version 2.0 (scheduled: 2026-01-01).</p>
+<blockquote>⚠️ **DEPRECATED** This endpoint is deprecated and may be removed in future versions.</blockquote>
+<blockquote>🔒 **Authentication Required**</blockquote>
+<strong>Responses:</strong>
+<li>✅ **200** - Legacy data format</li>
+<li>❌ **410** - Endpoint permanently removed</li>
+<hr/>
+<h2>Analytics</h2>
+<h3>**`GET`** `/analytics/dashboard`</h3>
+<p>Get analytics dashboard data</p>
+<p>Retrieve aggregated analytics data for the dashboard view.</p>
+<p>    Includes traffic metrics, user engagement, and content performance.</p>
+<blockquote>🔒 **Authentication Required**</blockquote>
+<strong>Responses:</strong>
+<li>✅ **200** - Dashboard analytics data</li>
+<li>❌ **401** - Authentication required</li>
+<li>❌ **403** - Admin access required</li>
+<hr/>
+<h2>Content</h2>
+<h3>**`GET`** `/posts`</h3>
+<p>Get all posts</p>
+<p>Retrieve a list of blog posts with support for filtering,</p>
+<p>    sorting, and full-text search.</p>
+<strong>Responses:</strong>
+<li>✅ **200** - List of post objects</li>
+<li>❌ **400** - Invalid filter parameters</li>
+<hr/>
+<h3>**`POST`** `/posts`</h3>
+<p>Create a new blog post</p>
+<p>Publish a new blog post with markdown content support.</p>
+<p>    Automatically generates slug and excerpt if not provided.</p>
+<blockquote>🔒 **Authentication Required**</blockquote>
+<strong>Parameters:</strong>
+<tr><td>Name</td><td>Type</td><td>Location</td><td>Required</td><td>Description</td></tr>
+<p>|------|------|----------|----------|-------------|</p>
+<tr><td>`title`</td><td>string</td><td>query</td><td>Yes</td><td>Post title (5-200 characters)</td></tr>
+<tr><td>`content`</td><td>string</td><td>query</td><td>Yes</td><td>Post content in markdown format</td></tr>
+<strong>Responses:</strong>
+<li>✅ **201** - Created post object</li>
+<li>❌ **400** - Content validation failed</li>
+<li>❌ **401** - Authentication required</li>
+<li>❌ **413** - Content exceeds maximum size limit</li>
+<hr/>
+<h2>Notification</h2>
+<h3>**`POST`** `/notifications/send`</h3>
+<p>Send push notification</p>
+<p>Send push notifications to specified users or user segments.</p>
+<p>    Supports title, body, custom data payload, and deep linking.</p>
+<blockquote>🔒 **Authentication Required**</blockquote>
+<strong>Parameters:</strong>
+<tr><td>Name</td><td>Type</td><td>Location</td><td>Required</td><td>Description</td></tr>
+<p>|------|------|----------|----------|-------------|</p>
+<tr><td>`title`</td><td>string</td><td>query</td><td>Yes</td><td>Notification title (max 50 characters)</td></tr>
+<tr><td>`body`</td><td>string</td><td>query</td><td>Yes</td><td>Notification body text (max 200 characters)</td></tr>
+<strong>Responses:</strong>
+<li>✅ **202** - Notification queued for delivery</li>
+<li>❌ **400** - Invalid notification payload</li>
+<li>❌ **401** - Authentication required</li>
+<li>❌ **403** - Notification permissions required</li>
+<hr/>
+<h2>Search</h2>
+<h3>**`GET`** `/search`</h3>
+<p>Search across all content</p>
+<p>Full-text search across posts, users, and comments.</p>
+<p>    Supports advanced query syntax and faceted search results.</p>
+<strong>Parameters:</strong>
+<tr><td>Name</td><td>Type</td><td>Location</td><td>Required</td><td>Description</td></tr>
+<p>|------|------|----------|----------|-------------|</p>
+<tr><td>`q`</td><td>string</td><td>query</td><td>Yes</td><td>Search query string (min 2 characters)</td></tr>
+<strong>Responses:</strong>
+<li>✅ **200** - Search results with highlights and facets</li>
+<li>❌ **400** - Query too short or invalid</li>
+<li>❌ **422** - Search service temporarily unavailable</li>
+<hr/>
+<h2>User</h2>
+<h3>**`GET`** `/users`</h3>
+<p>Get all users</p>
+<p>Retrieve a paginated list of all registered users in the system.</p>
+<p>    Supports filtering by role, status, and search query.</p>
+<blockquote>🔒 **Authentication Required**</blockquote>
+<strong>Responses:</strong>
+<li>✅ **200** - List of user objects with pagination metadata</li>
+<li>❌ **400** - Invalid query parameters</li>
+<li>❌ **401** - Authentication required</li>
+<li>❌ **429** - Rate limit exceeded</li>
+<hr/>
+<h3>**`GET`** `/users/{id}`</h3>
+<p>Get user by ID</p>
+<p>Retrieve detailed information about a specific user by their unique identifier.</p>
+<p>    Includes profile data, permissions, and account metadata.</p>
+<blockquote>🔒 **Authentication Required**</blockquote>
+<strong>Parameters:</strong>
+<tr><td>Name</td><td>Type</td><td>Location</td><td>Required</td><td>Description</td></tr>
+<p>|------|------|----------|----------|-------------|</p>
+<tr><td>`id`</td><td>string</td><td>path</td><td>Yes</td><td>User unique identifier (UUID format)</td></tr>
+<strong>Responses:</strong>
+<li>✅ **200** - User details object</li>
+<li>❌ **404** - User not found</li>
+<li>❌ **401** - Authentication required</li>
+<hr/>
+<h3>**`POST`** `/users`</h3>
+<p>Create a new user</p>
+<p>Register a new user account with email verification.</p>
+<p>    Sends a confirmation email upon successful creation.</p>
+<strong>Parameters:</strong>
+<tr><td>Name</td><td>Type</td><td>Location</td><td>Required</td><td>Description</td></tr>
+<p>|------|------|----------|----------|-------------|</p>
+<tr><td>`username`</td><td>string</td><td>query</td><td>Yes</td><td>Unique username (3-30 characters, alphanumeric)</td></tr>
+<tr><td>`email`</td><td>string</td><td>query</td><td>Yes</td><td>Valid email address</td></tr>
+<tr><td>`password`</td><td>string</td><td>query</td><td>Yes</td><td>Secure password (min 8 characters, must include uppercase, number, symbol)</td></tr>
+<strong>Responses:</strong>
+<li>✅ **201** - Created user object with verification token</li>
+<li>❌ **400** - Validation error - invalid input data</li>
+<li>❌ **409** - Username or email already exists</li>
+<li>❌ **422** - Password does not meet security requirements</li>
+<hr/>
+<h3>**`PUT`** `/users/{id}`</h3>
+<p>Update user information</p>
+<p>Fully update a user's profile information.</p>
+<p>    Replaces all fields with the provided data.</p>
+<blockquote>🔒 **Authentication Required**</blockquote>
+<strong>Parameters:</strong>
+<tr><td>Name</td><td>Type</td><td>Location</td><td>Required</td><td>Description</td></tr>
+<p>|------|------|----------|----------|-------------|</p>
+<tr><td>`id`</td><td>string</td><td>path</td><td>Yes</td><td>User unique identifier</td></tr>
+<strong>Responses:</strong>
+<li>✅ **200** - Updated user object</li>
+<li>❌ **400** - Invalid input data</li>
+<li>❌ **404** - User not found</li>
+<li>❌ **401** - Authentication required</li>
+<li>❌ **403** - Insufficient permissions</li>
+<hr/>
+<h3>**`DELETE`** `/users/{id}`</h3>
+<p>Delete user account</p>
+<p>Permanently delete a user account and all associated data.</p>
+<p>    This action is irreversible. Consider deactivation for temporary removal.</p>
+<blockquote>🔒 **Authentication Required**</blockquote>
+<strong>Parameters:</strong>
+<tr><td>Name</td><td>Type</td><td>Location</td><td>Required</td><td>Description</td></tr>
+<p>|------|------|----------|----------|-------------|</p>
+<tr><td>`id`</td><td>string</td><td>path</td><td>Yes</td><td>User unique identifier</td></tr>
+<strong>Responses:</strong>
+<li>✅ **204** - No content - Successfully deleted</li>
+<li>❌ **404** - User not found</li>
+<li>❌ **401** - Authentication required</li>
+<li>❌ **403** - Cannot delete admin users</li>
+<hr/>
+</body>
+</html>

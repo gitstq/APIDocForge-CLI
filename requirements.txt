@@ -1,0 +1,3 @@
+# APIDocForge-CLI
+# Zero dependencies - Pure Python standard library only
+# This file exists for compatibility with pip and virtual environments
